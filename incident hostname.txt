@@ -1,0 +1,11 @@
+ Incident : nom du serveur perdu
+
+Symptôme : après redémarrage, l'invite affiche karim@localhost au lieu de karim@srv-ubuntu-cotonou. hostnamectl donne Static hostname : n/a et Transient hostname : localhost.
+
+Hypothèse : le fichier /etc/hostname, qui contient le nom du serveur, est absent ou mal nommé.
+
+Diagnostic : ls /etc/host* affiche host.conf, hostname.casse, hosts, hosts.allow, hosts.deny. Le fichier hostname n'existe pas ; hostname.casse existe à sa place.
+
+Correction : sudo mv /etc/hostname.casse /etc/hostname, puis sudo reboot.
+
+Vérification : cat /etc/hostname affiche srv-ubuntu-cotonou ; après redémarrage, hostnamectl affiche Static hostname : srv-ubuntu-cotonou et l'invite est redevenue karim@srv-ubuntu-cotonou.
